@@ -9,19 +9,20 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:           #f6f6f3;
+    --bg:           #f5f4f0;
     --surface:      #ffffff;
-    --surface-2:    #f0efea;
-    --text:         #0a0a0a;
-    --text-2:       #44403c;
-    --text-3:       #78716c;
-    --text-4:       #a8a29e;
-    --border:       #e5e3dc;
-    --border-2:     #d4d2c9;
-    --accent:       #2347d9;
-    --accent-2:     #1633a8;
-    --accent-soft:  rgba(35, 71, 217, .07);
-    --accent-line:  rgba(35, 71, 217, .15);
+    --surface-2:    #ebeae4;
+    --text:         #1c1b18;
+    --text-2:       #47453f;
+    --text-3:       #757169;
+    --text-4:       #a19d93;
+    --border:       #e3e1d8;
+    --border-2:     #d1cebf;
+    --accent:       #1c1b18;
+    --accent-2:     #47453f;
+    --accent-soft:  rgba(28, 27, 24, 0.05);
+    --accent-line:  rgba(28, 27, 24, 0.12);
+    --accent-text:  #ffffff;
     --green:        #15803d;
     --orange:       #c2410c;
     --red:          #dc2626;
@@ -34,20 +35,21 @@
   }
 
   html[data-theme="dark"] {
-    --bg:           #0b0c0e;
-    --surface:      #131418;
-    --surface-2:    #1a1c21;
-    --text:         #f4f4f1;
-    --text-2:       #b8b5ad;
-    --text-3:       #807c73;
-    --text-4:       #565249;
-    --border:       #1f2127;
-    --border-2:     #2a2d35;
-    --accent:       #6b8cff;
-    --accent-2:     #4f73ff;
-    --accent-soft:  rgba(107, 140, 255, .09);
-    --accent-line:  rgba(107, 140, 255, .22);
-    --green:        #4ade80;
+    --bg:           #181817;
+    --surface:      #212120;
+    --surface-2:    #2a2a29;
+    --text:         #f4f3f0;
+    --text-2:       #d4d2c9;
+    --text-3:       #a3a093;
+    --text-4:       #737067;
+    --border:       #2e2e2d;
+    --border-2:     #3c3c3a;
+    --accent:       #f4f3f0;
+    --accent-2:     #ffffff;
+    --accent-soft:  rgba(244, 243, 240, 0.08);
+    --accent-line:  rgba(244, 243, 240, 0.2);
+    --accent-text:  #181817;
+    --green:        #34d399;
     --orange:       #fb923c;
     --red:          #f87171;
   }
@@ -64,7 +66,7 @@
     transition: background .5s ease, color .5s ease;
   }
 
-  ::selection { background: var(--accent); color: #fff; }
+  ::selection { background: var(--accent); color: var(--accent-text); }
 
   a { color: inherit; text-decoration: none; }
 
@@ -156,19 +158,19 @@
       --bg: #fff;
       --surface: #fff;
       --surface-2: #fff;
-      --text: #1a202c;
-      --text-2: #2d3748;
-      --text-3: #4a5568;
-      --text-4: #718096;
-      --border: #cbd5e0;
-      --border-2: #cbd5e0;
-      --accent: #1a3a8a;
-      --accent-2: #1a3a8a;
+      --text: #000000;
+      --text-2: #222222;
+      --text-3: #555555;
+      --text-4: #888888;
+      --border: #cccccc;
+      --border-2: #cccccc;
+      --accent: #111111;
+      --accent-2: #111111;
       --accent-soft: transparent;
     }
     body {
       background: #fff !important;
-      color: #1a202c !important;
+      color: var(--text) !important;
       font-size: 9.5pt;
       line-height: 1.4;
       margin: 0 !important;
@@ -197,7 +199,7 @@
     .hero {
       display: block !important;
       padding: 0 0 8pt 0 !important;
-      border-bottom: 1.2pt solid #1a3a8a !important;
+      border-bottom: 1.2pt solid var(--accent) !important;
       margin-bottom: 12pt !important;
     }
     .hero-left, .stat-card { display: block; }
@@ -210,13 +212,14 @@
       font-weight: 700 !important;
       color: #1a2a4a !important;
     }
-    .hero h1 .accent { color: #1a3a8a !important; }
+    .hero h1 br { display: none !important; }
+    .hero h1 .accent { color: var(--accent) !important; }
     .hero .role {
       font-size: 11pt !important;
       margin-bottom: 6pt !important;
-      color: #2d3748 !important;
+      color: var(--text-2) !important;
     }
-    .hero .role .num { color: #1a3a8a !important; }
+    .hero .role .num { color: var(--accent) !important; }
     .badges {
       gap: 6pt !important;
       margin-bottom: 6pt !important;
@@ -226,7 +229,7 @@
       padding: 0 !important;
       border: none !important;
       background: none !important;
-      color: #4a5568 !important;
+      color: var(--text-3) !important;
     }
     .badge .live::before { display: none !important; }
     .badge:not(:last-child)::after {
@@ -235,10 +238,11 @@
       color: #a0aec0;
     }
     .summary {
-      font-size: 9.5pt !important;
+      font-size: 9pt !important;
       max-width: 100% !important;
-      color: #2d3748 !important;
+      color: var(--text-2) !important;
       margin-bottom: 0 !important;
+      line-height: 1.35 !important;
     }
     .print-footer {
       display: block !important;
@@ -259,19 +263,19 @@
     }
     .print-footer a {
       text-decoration: none !important;
-      color: #1a3a8a !important;
+      color: var(--accent) !important;
     }
 
     /* Sections */
     .section {
-      padding: 6pt 0 !important;
+      padding: 5pt 0 !important;
       border-bottom: none !important;
     }
     .section-head {
       display: block !important;
       margin-bottom: 2pt !important;
       padding-bottom: 1pt !important;
-      border-bottom: 0.7pt solid #1a3a8a !important;
+      border-bottom: 0.7pt solid var(--accent) !important;
       gap: 4pt !important;
       page-break-after: avoid !important;
       break-after: avoid-important !important;
@@ -323,11 +327,11 @@
     .about-prose {
       font-size: 9.5pt !important;
       max-width: 100% !important;
-      color: #2d3748 !important;
+      color: var(--text-2) !important;
       line-height: 1.4 !important;
     }
     .about-prose .hl {
-      color: #2d3748 !important;
+      color: var(--text-2) !important;
       background: none !important;
       padding: 0 !important;
       font-family: inherit !important;
@@ -340,7 +344,8 @@
       margin-top: 0 !important;
     }
     .linkedin-timeline::before { display: none !important; }
-    .timeline-group { margin-bottom: 12pt !important; }
+    .timeline-group { margin-bottom: 5pt !important; }
+    #skills { page-break-before: avoid !important; break-before: avoid !important; }
     .timeline-group-header {
       display: block !important;
       margin-bottom: 4pt !important;
@@ -357,7 +362,7 @@
     }
     .timeline-group-header .total-duration {
       font-size: 9pt !important;
-      color: #4a5568 !important;
+      color: var(--text-3) !important;
       display: inline-block;
       margin-left: 6pt;
     }
@@ -365,7 +370,7 @@
     .timeline-group-header .total-duration::after { content: ' )'; }
 
     .timeline-item {
-      padding-bottom: 6pt !important;
+      padding-bottom: 3pt !important;
       margin-left: 0 !important;
       page-break-inside: avoid !important;
       break-inside: avoid !important;
@@ -374,7 +379,7 @@
     .timeline-item .role {
       font-size: 10pt !important;
       font-weight: 700 !important;
-      color: #1a3a8a !important;
+      color: var(--accent) !important;
       display: inline-block;
     }
     .timeline-item .type {
@@ -385,7 +390,7 @@
     }
     .timeline-item .duration {
       font-size: 8.5pt !important;
-      color: #4a5568 !important;
+      color: var(--text-3) !important;
       margin-bottom: 2pt !important;
       display: block;
     }
@@ -396,7 +401,7 @@
     }
     .commit {
       display: block !important;
-      padding: 4pt 0 !important;
+      padding: 3pt 0 !important;
       margin-bottom: 0 !important;
       page-break-inside: avoid !important;
       break-inside: avoid !important;
@@ -406,7 +411,7 @@
       font-size: 8pt !important;
       margin-bottom: 2pt !important;
       text-align: left !important;
-      color: #4a5568 !important;
+      color: var(--text-3) !important;
     }
     .commit-meta .ver, .commit-meta .hash, .commit-meta .tag { display: none !important; }
     .commit-meta .date { display: inline !important; }
@@ -422,7 +427,7 @@
     }
     .commit-body .role {
       font-size: 9pt !important;
-      color: #1a3a8a !important;
+      color: var(--accent) !important;
       font-style: italic !important;
       margin-bottom: 2pt !important;
       display: block !important;
@@ -432,14 +437,14 @@
     .commit-body ul { margin-top: 2pt !important; padding-left: 0 !important; }
     .commit-body ul li {
       font-size: 9pt !important;
-      padding-left: 12pt !important;
-      margin-bottom: 1pt !important;
-      line-height: 1.35 !important;
-      color: #2d3748 !important;
+      padding-left: 10pt !important;
+      margin-bottom: 2pt !important;
+      line-height: 1.4 !important;
+      color: var(--text-2) !important;
     }
     .commit-body ul li::before {
       content: '·' !important;
-      color: #1a3a8a !important;
+      color: var(--accent) !important;
       font-size: 14pt !important;
       left: 0 !important;
       top: -1pt !important;
@@ -447,12 +452,12 @@
 
     .project-tags { display: none !important; } /* Hidden in favor of inline role stack */
 
-    .timeline-item ul { margin-top: 2pt !important; gap: 1pt !important; }
+    .timeline-item ul { margin-top: 2pt !important; gap: 0 !important; }
     .timeline-item ul li {
       font-size: 9pt !important;
-      padding-left: 9pt !important;
-      margin-bottom: 1pt !important;
-      line-height: 1.3 !important;
+      padding-left: 10pt !important;
+      margin-bottom: 2pt !important;
+      line-height: 1.4 !important;
     }
     
     .project-tags { gap: 4pt !important; }
@@ -461,7 +466,7 @@
       background: none !important;
       border: 0.5pt solid #cbd5e0 !important;
       padding: 1pt 4pt !important;
-      color: #4a5568 !important;
+      color: var(--text-3) !important;
     }
     .subsection-title {
       display: block !important;
@@ -513,7 +518,7 @@
       break-inside: avoid !important;
     }
     .edu-card::before { display: none !important; }
-    .edu-card .yr { font-size: 8pt !important; color: #4a5568 !important; margin-bottom: 1pt !important; }
+    .edu-card .yr { font-size: 8pt !important; color: var(--text-3) !important; margin-bottom: 1pt !important; }
     .edu-card .yr::before { display: none !important; }
     .edu-card h4 {
       font-size: 10pt !important;
@@ -526,7 +531,7 @@
     }
     .edu-card .degree {
       font-size: 9pt !important;
-      color: #1a3a8a !important;
+      color: var(--accent) !important;
       font-style: italic;
       margin-bottom: 1pt !important;
     }
@@ -537,40 +542,8 @@
       text-transform: none !important;
     }
 
-    .extras {
-      grid-template-columns: 1fr !important;
-      gap: 0 !important;
-      margin-top: 1pt !important;
-      padding-top: 1pt !important;
-      border-top: none !important;
-      display: block !important;
-      page-break-inside: avoid !important;
-      break-inside: avoid !important;
-    }
-    .extras + .extras { margin-top: 1pt !important; padding-top: 1pt !important; border-top: none !important; }
-    .extras .label {
-      display: inline;
-      font-size: 9pt !important;
-      font-family: 'Helvetica','Arial',sans-serif !important;
-      font-weight: 700 !important;
-      color: #1a2a4a !important;
-      margin-right: 6pt;
-    }
-    .extras .label::after { content: ':'; }
-    .extras .items { display: inline !important; }
-    .extras .item {
-      display: inline !important;
-      border: none !important;
-      background: none !important;
-      padding: 0 !important;
-      font-size: 9pt !important;
-      color: #2d3748 !important;
-    }
-    .extras .item:not(:last-child)::after {
-      content: ' · ';
-      color: #a0aec0;
-      margin-left: 4pt;
-    }
+    /* Certifications — hidden in print to save space */
+    .extras { display: none !important; }
 
     .reveal { opacity: 1 !important; transform: none !important; }
   }
@@ -755,7 +728,13 @@
     max-width: 640px;
     margin-bottom: 36px;
   }
+
   .summary strong { color: var(--text); font-weight: 600; }
+  .summary .hl {
+    color: var(--text);
+    font-weight: 500;
+  }
+
 
   .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
   .btn {
@@ -766,7 +745,7 @@
     cursor: pointer;
     border: 1px solid var(--accent);
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-text);
     font-weight: 500;
     letter-spacing: .02em;
     display: inline-flex;
@@ -1011,14 +990,15 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 0;
   }
   .commit-body ul li {
     position: relative;
-    padding-left: 24px;
+    padding-left: 20px;
     color: var(--text-2);
-    font-size: 15px;
-    line-height: 1.55;
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin-bottom: 8px;
   }
   .commit-body ul li::before {
     content: '+';
@@ -1068,7 +1048,7 @@
   .skill-tab:hover { color: var(--text); }
   .skill-tab.active {
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-text);
   }
 
   .skill-panel { display: none; }
@@ -1280,7 +1260,7 @@
     position: fixed;
     bottom: 0; left: 0; right: 0;
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-text);
     font-family: var(--mono);
     font-size: 11px;
     padding: 6px 24px;
@@ -1509,7 +1489,7 @@
   <section class="hero">
     <div class="hero-left">
       <div class="prompt">whoami<span class="blink"></span></div>
-      <h1>Deepak<br>Rajasekaran<span class="accent">.</span></h1>
+      <h1>Deepak <br>Rajasekaran<span class="accent">.</span></h1>
       <div class="role">
         Robotics Engineer
         <span class="sep">/</span>
@@ -1523,7 +1503,7 @@
         <span class="badge">Control · Automation</span>
       </div>
       <p class="summary">
-        Robotics engineer specialized in <strong>Industrial Autonomy and Control</strong> — architecting automated safety suites, ROS-based hardware drivers, and fleet-integrated IoT modules for AMRs. Expertise in <strong>C++, Python, and Siemens PLCs</strong> to bridge high-level autonomy with low-level reliable execution. Focused on building robust, <strong>fail-safe robotic systems</strong> for complex industrial environments.
+        Robotics Engineer with hands-on experience across software and controls — developing <span class="hl">software modules using ROS/ROS2, C++, and Python</span> deployed on physical AMRs in production. Built systems validated through <span class="hl">FAT</span> and compliant with <span class="hl">ISO-3691</span>. Possess a system-level understanding across mechanical, electrical, and software domains.
       </p>
       <div class="cta-row">
         <button class="btn" onclick="window.print()">
@@ -1579,22 +1559,21 @@
           <div class="type">Full-time</div>
           <div class="duration" data-start="2024-09" data-end="Present" data-group="anscer">Sep 2024 - Present</div>
           <ul>
-            <li>Developed a <strong>containerized application</strong> with <code>Python</code> backend for parametric robot footprint and payload sketching that automates LiDAR safety field generation—integrating kinematic solvers, shadow propagation, and <strong>CI/CD</strong> workflows to reduce ISO Standard Safety field configuration time from hours to minutes.</li>
-            <li>Streamlined collaborative development and version control, reducing release deployment errors by 90%, by designing a full CI/CD pipeline integrating TIA Project Server, TIA Openness, and GitHub webhooks to automate tagged and archived releases.</li>
-            <li>Standardized control software to enable 100% codebase reuse across distinct robot models and cut configuration time by 60% by refactoring the PLC stack for config-based behavior switching and developing an API-based configuration tool.</li>
-            <li>Improved data reliability and reduced signal noise by implementing signal processing and filtering algorithms in the existing control stack.</li>
-            <li>Developed <code>ROS</code> nodes  in <code>C++</code> for hardware interfacing (BMS over CAN bus, actuators) and edge <code>IoT</code> modules for fleet-to-infrastructure integration.</li>
+            <li>Developed <code>ROS 2</code> nodes in <code>C++</code> for hardware interfacing — BMS state monitoring over <code>CAN bus</code>, actuator control, and fleet-to-infrastructure IoT modules linking robots to facility peripherals (conveyors, lifts).</li>
+            <li>Built and shipped <a href="https://github.com/DeepakRajasekaran/SafetyStudioWeb" target="_blank" rel="noopener">SafetyStudioWeb</a> — a <code>React</code> + <code>Flask</code> web tool that automates LiDAR safety field configuration for AMRs using <span class="hl">coordinate geometry</span>, kinematic models, and DXF-imported robot footprints. Generates <span class="hl">ISO-3691 compliant</span> safety zones dynamically; reduced <span class="hl">FAT</span> setup time from hours to minutes.</li>
+            <li>Designed a <code>CI/CD</code> pipeline (TIA Project Server + GitHub webhooks) for PLC control software releases, reducing deployment errors by 90% and enabling 100% codebase reuse across distinct robot models via config-based behavior switching.</li>
+            <li>Implemented signal processing and filtering algorithms in the control stack, improving sensor data reliability and reducing noise on physical deployments.</li>
+            <li>Built a desktop GUI tool using <code>Qt</code> (<code>C++</code>) for robot configuration and diagnostics, used directly by QA during factory acceptance testing.</li>
           </ul>
         </div>
 
         <div class="timeline-item">
-          <div class="role">Robotics Engineer Controls - Intern</div>
+          <div class="role">Robotics Engineer - Controls Intern</div>
           <div class="type">Internship</div>
           <div class="duration" data-start="2024-06" data-end="2024-09" data-group="anscer">Jun 2024 - Sep 2024</div>
           <ul>
-            <li>Programmed and troubleshooted low-level hardware control behaviors in <code>Siemens PLCs</code>.</li>
-            <li>Implemented industrial communication protocols between devices utilizing <code>CAN/CANopen</code>, <code>Modbus</code>, <code>Serial (RS232/485)</code>, and <code>MQTT</code>.</li>
-            <li>Developed <code>IoT</code> solutions for edge sensor integration and real-time data pipelines.</li>
+            <li>Programmed and debugged low-level control behaviors in <code>Siemens TIA Portal</code> for AMR systems; integrated <code>CAN/CANopen</code>, <code>Modbus TCP/RTU</code>, <code>RS-232/485</code>, and <code>MQTT</code> protocols across devices.</li>
+            <li>Developed <code>IoT</code> edge modules for sensor integration and real-time data pipelines within the robot stack.</li>
           </ul>
         </div>
       </div>
@@ -1638,9 +1617,10 @@
 
     <div class="skill-panel active" id="programming" data-label="Programming">
       <div class="skill-grid">
-        <div class="skill"><span class="name">Python (Flask/Django)</span></div>
         <div class="skill"><span class="name">C / C++</span></div>
         <div class="skill"><span class="name">Linux / Bash</span></div>
+        <div class="skill"><span class="name">Python (Flask/Django)</span></div>
+        <div class="skill"><span class="name">Qt Framework</span></div>
         <div class="skill"><span class="name">Markdown / LaTeX</span></div>
       </div>
     </div>
