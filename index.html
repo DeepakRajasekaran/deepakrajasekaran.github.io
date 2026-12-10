@@ -1557,13 +1557,16 @@
         <div class="timeline-item">
           <div class="role">Robotics Engineer - Controls</div>
           <div class="type">Full-time</div>
-          <div class="duration" data-start="2024-09" data-end="Present" data-group="anscer">Sep 2024 - Present</div>
+          <div class="duration" data-start="2024-09" data-end="2026-11" data-group="anscer">Sep 2024 - Nov 2026</div>
           <ul>
-            <li>Developed <code>ROS 2</code> nodes in <code>C++</code> for hardware interfacing — BMS state monitoring over <code>CAN bus</code>, actuator control, and fleet-to-infrastructure IoT modules linking robots to facility peripherals (conveyors, lifts).</li>
-            <li>Built and shipped <a href="https://github.com/DeepakRajasekaran/SafetyStudioWeb" target="_blank" rel="noopener">SafetyStudioWeb</a> — a <code>React</code> + <code>Flask</code> web tool that automates LiDAR safety field configuration for AMRs using <span class="hl">coordinate geometry</span>, kinematic models, and DXF-imported robot footprints. Generates <span class="hl">ISO-3691 compliant</span> safety zones dynamically; reduced <span class="hl">FAT</span> setup time from hours to minutes.</li>
-            <li>Designed a <code>CI/CD</code> pipeline (TIA Project Server + GitHub webhooks) for PLC control software releases, reducing deployment errors by 90% and enabling 100% codebase reuse across distinct robot models via config-based behavior switching.</li>
-            <li>Implemented signal processing and filtering algorithms in the control stack, improving sensor data reliability and reducing noise on physical deployments.</li>
-            <li>Built a desktop GUI tool using <code>Qt</code> (<code>C++</code>) for robot configuration and diagnostics, used directly by QA during factory acceptance testing.</li>
+            <li>Developed kinematic models and closed-loop velocity and position control loops (<code>PID tuning</code>, steering drift compensation, error-driven velocity scaling) for differential-drive and tricycle-drive AMRs and line-following AGVs.</li>
+            <li>Developed an automated motor tuning utility interfacing with motor driver APIs over <code>CAN / SocketCAN</code> to query runtime telemetry and configure registers using the Ziegler-Nichols method with automated step-response stability validation.</li>
+            <li>Integrated multi-sensor suites (1D laser/ultrasonic, optical encoders, IMU yaw rate, <code>2D LiDAR SLAM</code>, 3D depth cameras) and applied digital low-pass and <code>Kalman filtering</code> for state estimation.</li>
+            <li>Trained and deployed custom <code>YOLOv11</code> perception models for real-time pallet detection on production robots and <code>NVIDIA Jetson</code> edge platforms, integrating inference pipelines with onboard <code>ROS 2</code> nodes.</li>
+            <li>Built an internal web tool (<code>Python</code>, <code>Flask</code>, <code>React</code>, <code>Shapely</code>, <code>Docker</code>) to automate LiDAR safety-field generation for AMRs: computed trajectory-swept stopping-distance polygons from kinematic motion parameters, modeled per-sensor FOV shadow occlusions for intersecting load geometries (legged trolleys), imported DXF footprints, and exported configurations for <code>SICK</code> and <code>Leuze</code>.</li>
+            <li>Developed <code>ROS 2 C++</code> nodes for hardware interfacing, <code>SocketCAN</code> driver bridges, plugin-based <code>BMS</code> drivers over <code>CANopen</code>, multi-vendor attachments (Fanuc, Doosan, Schneider cobots, Sieger lifters), and facility infrastructure modules (<code>Modbus TCP/RTU</code>, <code>MQTT</code>).</li>
+            <li>Implemented functional safety hardware and PLC firmware for EU <code>CE certification</code> (<code>ISO 3691</code>) with <code>SICK Flexi</code> controllers, <code>nanoScan3</code> LiDARs, and dual-channel E-stop circuits; set up automated PLC release workflows using <code>Siemens TIA Project Server</code>, <code>TIA Openness</code>, and GitHub webhooks.</li>
+            <li>Built a desktop diagnostics GUI using <code>Qt (C++)</code> for parameter configuration, real-time telemetry logging, and root-cause analysis during <code>FAT</code>, <code>SIL</code>, and <code>HIL</code> verification; mentored junior engineers and interns on ROS 2 workflows and code reviews.</li>
           </ul>
         </div>
 
@@ -1618,47 +1621,48 @@
     <div class="skill-panel active" id="programming" data-label="Programming">
       <div class="skill-grid">
         <div class="skill"><span class="name">C / C++</span></div>
+        <div class="skill"><span class="name">Python (Flask)</span></div>
+        <div class="skill"><span class="name">MATLAB</span></div>
+        <div class="skill"><span class="name">Structured Text (PLC)</span></div>
         <div class="skill"><span class="name">Linux / Bash</span></div>
-        <div class="skill"><span class="name">Python (Flask/Django)</span></div>
-        <div class="skill"><span class="name">Qt Framework</span></div>
-        <div class="skill"><span class="name">Markdown / LaTeX</span></div>
+        <div class="skill"><span class="name">Qt (C++) / React</span></div>
       </div>
     </div>
 
     <div class="skill-panel" id="robotics" data-label="Robotics & Middleware">
       <div class="skill-grid">
-        <div class="skill"><span class="name">ROS 1 / ROS 2</span></div>
-        <div class="skill"><span class="name">Navigation 2 (Nav2)</span></div>
-        <div class="skill"><span class="name">Behavior Trees</span></div>
+        <div class="skill"><span class="name">ROS / ROS 2</span></div>
+        <div class="skill"><span class="name">Nav2 & Behavior Trees</span></div>
         <div class="skill"><span class="name">RTAB-Map / SLAM</span></div>
-        <div class="skill"><span class="name">Gazebo / RViz </span></div>
-        <div class="skill"><span class="name">Control Theory</span></div>
+        <div class="skill"><span class="name">Gazebo / MuJoCo / RViz</span></div>
         <div class="skill"><span class="name">TF / URDF</span></div>
         <div class="skill"><span class="name">DDS Protocols</span></div>
+        <div class="skill"><span class="name">Kinematic Modeling</span></div>
+        <div class="skill"><span class="name">PID Tuning & Kalman Filtering</span></div>
       </div>
     </div>
 
     <div class="skill-panel" id="vision" data-label="Vision & AI">
       <div class="skill-grid">
         <div class="skill"><span class="name">OpenCV</span></div>
-        <div class="skill"><span class="name">YOLO</span></div>
+        <div class="skill"><span class="name">YOLOv11 / YOLOv4</span></div>
         <div class="skill"><span class="name">MediaPipe</span></div>
         <div class="skill"><span class="name">Shapely / NumPy</span></div>
-        <div class="skill"><span class="name">Kinematic Modeling</span></div>
-        <div class="skill"><span class="name">Geometric Shadow Propagation</span></div>
+        <div class="skill"><span class="name">NVIDIA Jetson</span></div>
+        <div class="skill"><span class="name">Roboflow</span></div>
       </div>
     </div>
 
     <div class="skill-panel" id="infrastructure" data-label="Infrastructure & Tools">
       <div class="skill-grid">
-        <div class="skill"><span class="name">Antigravity</span></div>
-        <div class="skill"><span class="name">Docker / Docker Compose</span></div>
-        <div class="skill"><span class="name">Git / CI-CD</span></div>
-        <div class="skill"><span class="name">Nginx / Deployment</span></div>
-        <div class="skill"><span class="name">CANbus / Modbus</span></div>
-        <div class="skill"><span class="name">MQTT / IoT</span></div>
-        <div class="skill"><span class="name">Industrial Safety Scanners</span></div>
+        <div class="skill"><span class="name">Docker / Git / CI-CD</span></div>
         <div class="skill"><span class="name">Siemens TIA Portal</span></div>
+        <div class="skill"><span class="name">CAN / CANopen / SocketCAN</span></div>
+        <div class="skill"><span class="name">Modbus TCP/RTU · Profinet</span></div>
+        <div class="skill"><span class="name">MQTT / RS-232 / RS-485</span></div>
+        <div class="skill"><span class="name">HMI / SCADA</span></div>
+        <div class="skill"><span class="name">SICK Safety Suites</span></div>
+        <div class="skill"><span class="name">Claude Code / Antigravity</span></div>
       </div>
     </div>
 
@@ -1693,11 +1697,12 @@
           </div>
           <div class="commit-body">
             <div class="org" style="font-size:17px">qbot</div>
-            <div class="role">ROS 2 · C++ / Python · RTAB-Map · Nav2 · Mechatronics</div>
+            <div class="role">ROS 2 · C++ · Python · RTAB-Map · Nav2 · Gazebo · MuJoCo · Docker</div>
             <ul>
-              <li>Designed and built a custom AMR from mechanical chassis to software stack, focusing on a robust <strong>ROS 2</strong> architecture for autonomous navigation.</li>
-              <li>Engineered a high-density 3D mapping pipeline using <strong>RTAB-Map</strong> for multi-modal SLAM and persistent point cloud management.</li>
-              <li>Integrated <strong>Nav2</strong> with custom <strong>Behavior Trees</strong> and a <strong>DWB local planner</strong> for precise obstacle avoidance and recovery in Gazebo.</li>
+              <li>Built an autonomous mobile robot software stack with 6 ROS 2 packages (<code>controller</code>, <code>description</code>, <code>firmware</code>, <code>nav</code>, <code>simulator</code>, <code>slam</code>).</li>
+              <li>Implemented a 3D mapping pipeline using <strong>RTAB-Map</strong> for multi-modal SLAM with loop closure and persistent point cloud management.</li>
+              <li>Implemented mission planning and task-execution workflows using <strong>Nav2</strong> and custom <strong>Behavior Trees</strong>, including dynamic obstacle avoidance and recovery.</li>
+              <li>Built mass-accurate <strong>URDF</strong> kinematic models and custom <strong>PID</strong> trajectory tracking in <strong>Gazebo, MuJoCo, and RViz</strong> simulation, interfacing microcontroller firmware for HIL testing inside <strong>Docker</strong> containers.</li>
             </ul>
           </div>
         </article>
@@ -1712,7 +1717,7 @@
       <div class="changelog" style="margin-bottom: 0 !important; padding-bottom: 0 !important;">
         <article class="commit reveal">
           <div class="commit-meta">
-            <div class="ver">2021</div>
+            <div class="ver">2024</div>
             <div class="hash">
               <a href="https://github.com/DeepakRajasekaran/ProxiVision" aria-label="GitHub">→ github</a>
             </div>
@@ -1721,7 +1726,7 @@
             <div class="org" style="font-size:17px">ProxiVision</div>
             <div class="role">Python · YOLOv4 · OpenCV · Computer Vision</div>
             <ul>
-              <li>Developed a real-time proximity detection system using <strong>YOLOv4</strong> and <strong>OpenCV</strong> for distance estimation in dynamic environments.</li>
+              <li>Developed a real-time proximity detection and distance estimation pipeline using <strong>YOLOv4</strong> and <strong>OpenCV</strong> for dynamic obstacle tracking in industrial environments.</li>
             </ul>
           </div>
         </article>
@@ -1731,23 +1736,23 @@
 
       <article class="commit reveal">
         <div class="commit-meta">
-          <div class="ver">2021</div>
+          <div class="ver">2023</div>
           <div class="hash">
             <a href="https://github.com/DeepakRajasekaran/gestureArm" aria-label="GitHub">→ github</a>
           </div>
         </div>
         <div class="commit-body">
           <div class="org" style="font-size:17px">gestureArm</div>
-          <div class="role">Python · MediaPipe · Arduino (C++) · Robotics · HMI</div>
+          <div class="role">Python · MediaPipe · OpenCV · Arduino (C++) · Robotics</div>
           <ul>
-            <li>Created a hardware-in-the-loop robotic arm replicating hand gestures captured via <strong>MediaPipe</strong> and <strong>OpenCV</strong>.</li>
+            <li>Created a hardware-in-the-loop robotic arm replicating hand gestures captured via <strong>MediaPipe</strong> and <strong>OpenCV</strong>, streaming joint angles over serial to an <strong>Arduino (C++)</strong> with closed-loop servo positioning.</li>
           </ul>
         </div>
       </article>
 
       <article class="commit reveal">
         <div class="commit-meta">
-          <div class="ver">2020</div>
+          <div class="ver">2023</div>
           <div class="hash">
             <a href="https://github.com/DeepakRajasekaran/myoArm" aria-label="GitHub">→ github</a>
           </div>
@@ -1925,7 +1930,7 @@
       const group = el.dataset.group;
       if (!startStr) return;
 
-      const now = new Date("2026-05-14");
+      const now = new Date("2026-12-10");
       const startDate = new Date(startStr);
       const endDate = (!endStr || endStr === 'Present') ? now : new Date(endStr);
       
@@ -1946,7 +1951,7 @@
       }
     });
 
-    const now = new Date("2026-05-14");
+    const now = new Date("2026-12-10");
     const totalExpMonths = diffMonths(minDate, now) + 1;
     const totalYrs = Math.floor(totalExpMonths / 12);
     const heroTotal = document.getElementById('total-exp-hero');
